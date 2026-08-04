@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shin7303 — Web開発ポートフォリオ</title>
+<meta name="description" content="AIコーディングを使った個人開発のポートフォリオ。Next.js / TypeScript で作った3つのWebアプリを公開しています。">
+<meta property="og:title" content="shin7303 — Web開発ポートフォリオ">
+<meta property="og:description" content="AIコーディングを使った個人開発のポートフォリオ。Next.js / TypeScript で作った3つのWebアプリ。">
+<meta property="og:image" content="https://shin7303.github.io/img/janken-judge-ai.webp">
+<meta property="og:type" content="website">
+<style>
+:root {
+  --bg: #fbfaf7; --fg: #14181f; --muted: #5c6673; --line: #e4e1d9;
+  --card: #ffffff; --accent: #e0603a; --shadow: 0 1px 2px rgba(20,24,31,.05), 0 8px 24px rgba(20,24,31,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12141a; --fg: #eceef2; --muted: #98a1ae; --line: #262a33;
+    --card: #191c23; --accent: #ff8563; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.75; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+a { color: inherit; }
+
+header { padding: 88px 0 56px; }
+.eyebrow {
+  font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--accent); font-weight: 700; margin: 0 0 18px;
+}
+h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.3; margin: 0 0 20px; letter-spacing: -.01em; }
+.lead { font-size: 17px; color: var(--muted); margin: 0 0 28px; max-width: 62ch; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.links a {
+  display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 14px; text-decoration: none; background: var(--card); transition: border-color .15s;
+}
+.links a:hover { border-color: var(--accent); }
+
+h2 {
+  font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+  font-weight: 700; margin: 0 0 24px; padding-top: 56px; border-top: 1px solid var(--line);
+}
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  overflow: hidden; margin-bottom: 32px; box-shadow: var(--shadow);
+}
+.card img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.card-body { padding: 26px 28px 28px; }
+.card h3 { font-size: 21px; margin: 0 0 6px; }
+.tagline { color: var(--accent); font-size: 14px; font-weight: 600; margin: 0 0 14px; }
+.card p { margin: 0 0 16px; font-size: 15px; }
+.card ul { margin: 0 0 18px; padding-left: 1.2em; font-size: 15px; color: var(--muted); }
+.card li { margin-bottom: 4px; }
+.card li b { color: var(--fg); font-weight: 600; }
+.stack { font-size: 13px; color: var(--muted); margin: 0 0 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.cta a {
+  font-size: 14px; text-decoration: none; padding: 9px 18px; border-radius: 8px;
+  border: 1px solid var(--line); transition: opacity .15s;
+}
+.cta a.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 600; }
+.cta a:hover { opacity: .8; }
+
+.how { font-size: 15px; color: var(--muted); }
+.how p { margin: 0 0 14px; max-width: 66ch; }
+.how b { color: var(--fg); }
+
+footer { padding: 56px 0 80px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 56px; }
+footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Web Development Portfolio</p>
+  <h1>作ったものを、<br>動くURLで見せます。</h1>
+  <p class="lead">
+    Next.js / TypeScript を中心に、Webアプリを企画から公開まで一人で作っています。
+    ここに載せている3本はすべて公開URLで実際に触れて、コードもGitHubで読めます。
+    仕様書を先に固め、テストとCIで品質を担保する進め方をしています。
+  </p>
+  <div class="links">
+    <a href="https://github.com/shin7303">GitHub — shin7303</a>
+    <a href="#works">制作物を見る</a>
+    <a href="#how">開発の進め方</a>
+  </div>
+</header>
+
+<main>
+<h2 id="works">制作物</h2>
+
+<article class="card">
+  <img src="img/janken-judge-ai.webp" alt="Janken Judge AI のトップ画面。「手を入れるだけ。あとは、AI審判。」の見出しとカメラ開始ボタン" loading="lazy" width="1600" height="1000">
+  <div class="card-body">
+    <h3>Janken Judge AI</h3>
+    <p class="tagline">カメラで手を認識するブラウザAI審判</p>
+    <p>
+      一台のカメラに映った二人の手をリアルタイムで認識し、勝敗に加えて「どちらの手が先に確定したか」までを解析します。
+      推論はすべてブラウザ内で完結し、映像はネットワークに一切送信しません。
+    </p>
+    <ul>
+      <li><b>リアルタイム画像認識</b> — MediaPipeをWeb Workerで動かし、最新フレームのみを処理するキューで遅延を抑制</li>
+      <li><b>判定ロジックの分離</b> — 勝敗と時刻差の解析を純粋関数に切り出し、JSON観測データで再現テスト</li>
+      <li><b>プライバシー設計</b> — バックエンド・外部API・DBなし。履歴は端末内のみ</li>
+      <li><b>非対応環境の考慮</b> — カメラAPI / Worker / 録画 / 音声のフォールバックを個別に実装</li>
+    </ul>
+    <p class="stack">Next.js 16・React 19・TypeScript・MediaPipe Tasks Vision・Web Worker・Vitest・Playwright・GitHub Actions・Vercel</p>
+    <div class="cta">
+      <a class="primary" href="https://janken-judge-ai.vercel.app">デモを触る</a>
+      <a href="https://github.com/shin7303/janken-judge-ai">コードを見る</a>
+    </div>
+  </div>
+</article>
+
+<article class="card">
+  <img src="img/markdown-memo-cloud.webp" alt="Markdown Memo Cloud のトップ画面。「Markdownで書いて、どの端末からでも読める。」の見出し" loading="lazy" width="1600" height="1000">
+  <div class="card-body">
+    <h3>Markdown Memo Cloud</h3>
+    <p class="tagline">認証つきの個人用クラウドメモ</p>
+    <p>
+      ログイン、DB、自動保存、検索、タグ、ゴミ箱まで揃えた実用アプリです。
+      認証・権限・排他制御といった、業務アプリで必ず必要になる部分を一通り作り込んでいます。
+    </p>
+    <ul>
+      <li><b>認証と権限</b> — Better Authによるメール／パスワード認証、全APIで所有者チェック</li>
+      <li><b>データ整合性</b> — 楽観的ロックで競合を検出し、上書き事故を防いで別メモとして退避</li>
+      <li><b>XSS対策</b> — Markdownプレビューで生HTMLと危険なURLを無効化、外部画像を読み込まない</li>
+      <li><b>運用ドキュメント</b> — 設計・脅威分析・デプロイ手順・テスト方針を別ドキュメントに整備</li>
+    </ul>
+    <p class="stack">Next.js 16 App Router・React 19・TypeScript・Tailwind CSS 4・PostgreSQL 16・Drizzle ORM・Better Auth・CodeMirror 6・Vitest・Playwright・Vercel／Neon</p>
+    <div class="cta">
+      <a class="primary" href="https://markdown-memo-cloud.vercel.app">デモを触る</a>
+      <a href="https://github.com/shin7303/markdown-memo-cloud">コードを見る</a>
+    </div>
+  </div>
+</article>
+
+<article class="card">
+  <img src="img/mission-shiritori.webp" alt="ミッションしりとりのトップ画面。「ことばを攻略しよう。」の見出しとデイリー挑戦ボタン" loading="lazy" width="1600" height="1000">
+  <div class="card-body">
+    <h3>ミッションしりとり</h3>
+    <p class="tagline">19万語辞書とサーバー判定のしりとりゲーム</p>
+    <p>
+      60秒でミッションを攻略するしりとりゲーム。ログイン不要で遊べます。
+      日本語処理とスコア計算をすべてサーバー側に置き、クライアントからの不正な加点を成立させない構成にしました。
+    </p>
+    <ul>
+      <li><b>日本語処理</b> — NFKC・カタカナ／ひらがな・小書き文字を正規化し、19万語規模の名詞コーパスと照合</li>
+      <li><b>サーバー権威の設計</b> — ルール判定とスコア計算はAPI側。再送で二重加点しない冪等キーつき</li>
+      <li><b>データ駆動のゲーム設計</b> — 17種のミッションを定義データで表現し、ロジックを変えずに追加可能</li>
+      <li><b>ログインなしの状態管理</b> — 署名付きHttpOnly CookieにゲストIDと進捗を保存</li>
+    </ul>
+    <p class="stack">Next.js・React・TypeScript・Route Handlers・HMAC署名Cookie・SudachiDict-full・Vitest・GitHub Actions・Vercel</p>
+    <div class="cta">
+      <a class="primary" href="https://mission-shiritori.vercel.app">デモを触る</a>
+      <a href="https://github.com/shin7303/mission-shiritori">コードを見る</a>
+    </div>
+  </div>
+</article>
+
+<h2 id="how">開発の進め方</h2>
+<div class="how">
+  <p>
+    <b>仕様書を先に書きます。</b>
+    実装前に要件・画面・APIを文書化し、それを唯一の基準にします。
+    3本ともリポジトリに仕様書が入っていて、実装が仕様からずれていないかを常に照合できる状態にしています。
+  </p>
+  <p>
+    <b>AIコーディングを主戦力として使っています。</b>
+    Claude Code / Codex に実装させ、私は仕様の決定・分解・レビュー・受け入れ判断を担当します。
+    AIの出力をそのまま信じないために、型検査・Lint・単体／結合／E2Eテスト・本番ビルドをCIで全部通すことを完了条件にしています。
+  </p>
+  <p>
+    <b>ロジックをUIから切り離します。</b>
+    判定・スコア・正規化といった中核ロジックはReactの外に純粋関数として置き、
+    フィクスチャで再現テストできるようにしています。AI生成コードの品質を担保する一番効く仕掛けだと考えています。
+  </p>
+  <p>
+    <b>作りすぎません。</b>
+    実測で必要になるまでミドルウェアやサービスを増やさず、まず動くものを公開して運用に載せる方針です。
+  </p>
+</div>
+</main>
+
+<footer>
+  <p>
+    お仕事のご相談は <a href="https://github.com/shin7303">GitHub プロフィール</a> からご連絡ください。<br>
+    掲載アプリの著作権は制作者に帰属します。
+  </p>
+</footer>
+
+</div>
+</body>
+</html>
