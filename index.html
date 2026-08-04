@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>shin7303 — Web開発ポートフォリオ</title>
-<meta name="description" content="AIコーディングを使った個人開発のポートフォリオ。Next.js / TypeScript で作った3つのWebアプリを公開しています。">
-<meta property="og:title" content="shin7303 — Web開発ポートフォリオ">
-<meta property="og:description" content="AIコーディングを使った個人開発のポートフォリオ。Next.js / TypeScript で作った3つのWebアプリ。">
+<title>shin7303 — Vibe Coding ポートフォリオ</title>
+<meta name="description" content="Codex と Claude Code による Vibe Coding で作ったWebアプリ3本。すべて公開URLで動いていて、コードもGitHubで読めます。">
+<meta property="og:title" content="shin7303 — Vibe Coding ポートフォリオ">
+<meta property="og:description" content="Codex と Claude Code による Vibe Coding で作ったWebアプリ3本。すべて公開URLで動いています。">
 <meta property="og:image" content="https://shin7303.github.io/img/janken-judge-ai.webp">
 <meta property="og:type" content="website">
 <style>
@@ -60,7 +60,13 @@ h2 {
 .card ul { margin: 0 0 18px; padding-left: 1.2em; font-size: 15px; color: var(--muted); }
 .card li { margin-bottom: 4px; }
 .card li b { color: var(--fg); font-weight: 600; }
-.stack { font-size: 13px; color: var(--muted); margin: 0 0 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.stack { font-size: 13px; color: var(--muted); margin: 0 0 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ai {
+  font-size: 13px; margin: 0 0 18px; padding: 12px 14px; border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-left: 3px solid var(--accent);
+}
+.ai b { font-weight: 700; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; }
 .cta a {
   font-size: 14px; text-decoration: none; padding: 9px 18px; border-radius: 8px;
@@ -72,6 +78,7 @@ h2 {
 .how { font-size: 15px; color: var(--muted); }
 .how p { margin: 0 0 14px; max-width: 66ch; }
 .how b { color: var(--fg); }
+code { font-size: .92em; padding: 1px 5px; border-radius: 4px; background: color-mix(in srgb, var(--muted) 16%, transparent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
 footer { padding: 56px 0 80px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 56px; }
 footer a { color: var(--accent); }
@@ -81,22 +88,23 @@ footer a { color: var(--accent); }
 <div class="wrap">
 
 <header>
-  <p class="eyebrow">Web Development Portfolio</p>
-  <h1>作ったものを、<br>動くURLで見せます。</h1>
+  <p class="eyebrow">Vibe Coding Portfolio</p>
+  <h1>AIに書かせて、<br>動くURLまで届けます。</h1>
   <p class="lead">
-    Next.js / TypeScript を中心に、Webアプリを企画から公開まで一人で作っています。
+    <b>Codex</b> と <b>Claude Code</b> を使った Vibe Coding で、Webアプリを企画から公開まで作っています。
+    コードはほぼ全量がAI生成です。私がやるのは仕様の決定、タスクの分解、レビュー、そして
+    「テストとCIが全部通るまで完了にしない」という受け入れ判断です。
     ここに載せている3本はすべて公開URLで実際に触れて、コードもGitHubで読めます。
-    仕様書を先に固め、テストとCIで品質を担保する進め方をしています。
   </p>
   <div class="links">
     <a href="https://github.com/shin7303">GitHub — shin7303</a>
     <a href="#works">制作物を見る</a>
-    <a href="#how">開発の進め方</a>
+    <a href="#how">AIでの作り方</a>
   </div>
 </header>
 
 <main>
-<h2 id="works">制作物</h2>
+<h2 id="works">AIで作ったもの</h2>
 
 <article class="card">
   <img src="img/janken-judge-ai.webp" alt="Janken Judge AI のトップ画面。「手を入れるだけ。あとは、AI審判。」の見出しとカメラ開始ボタン" loading="lazy" width="1600" height="1000">
@@ -114,6 +122,10 @@ footer a { color: var(--accent); }
       <li><b>非対応環境の考慮</b> — カメラAPI / Worker / 録画 / 音声のフォールバックを個別に実装</li>
     </ul>
     <p class="stack">Next.js 16・React 19・TypeScript・MediaPipe Tasks Vision・Web Worker・Vitest・Playwright・GitHub Actions・Vercel</p>
+    <p class="ai">
+      <b>AIでの作り方:</b> 仕様書（<code>docs/specification.md</code>）と実装規律（<code>AGENTS.md</code>）を先に書き、Codexに独立検証できる小さなコミット単位で実装させました。
+      各段階でLint・型・テスト・本番ビルドを回し、失敗と修正の全履歴を <code>docs/ai-development-log.md</code> に残しています。
+    </p>
     <div class="cta">
       <a class="primary" href="https://janken-judge-ai.vercel.app">デモを触る</a>
       <a href="https://github.com/shin7303/janken-judge-ai">コードを見る</a>
@@ -137,6 +149,11 @@ footer a { color: var(--accent); }
       <li><b>運用ドキュメント</b> — 設計・脅威分析・デプロイ手順・テスト方針を別ドキュメントに整備</li>
     </ul>
     <p class="stack">Next.js 16 App Router・React 19・TypeScript・Tailwind CSS 4・PostgreSQL 16・Drizzle ORM・Better Auth・CodeMirror 6・Vitest・Playwright・Vercel／Neon</p>
+    <p class="ai">
+      <b>AIでの作り方:</b> 私が <code>SPEC.md</code> に機能・制約・受け入れ条件を定義し、実装はCodexが担当。
+      AIの出力を自動採用せず、TypeScript strict・ESLint・Vitest・Playwright・DB制約の5重で検証しました。
+      認証まわりはライブラリの最新仕様に追従させるため、公式ドキュメントを都度参照させています。
+    </p>
     <div class="cta">
       <a class="primary" href="https://markdown-memo-cloud.vercel.app">デモを触る</a>
       <a href="https://github.com/shin7303/markdown-memo-cloud">コードを見る</a>
@@ -160,6 +177,11 @@ footer a { color: var(--accent); }
       <li><b>ログインなしの状態管理</b> — 署名付きHttpOnly CookieにゲストIDと進捗を保存</li>
     </ul>
     <p class="stack">Next.js・React・TypeScript・Route Handlers・HMAC署名Cookie・SudachiDict-full・Vitest・GitHub Actions・Vercel</p>
+    <p class="ai">
+      <b>AIでの作り方:</b> MVP仕様（v3）と拡張仕様（v4）を先に文書化し、Claude CodeとCodexで段階的に実装。
+      辞書の語彙分類にもAIをオフラインで使い、結果をJSONに固定してゲーム実行時にはAPIを呼ばない設計にしました
+      （生成AIの不安定さをランタイムに持ち込まないための判断です）。
+    </p>
     <div class="cta">
       <a class="primary" href="https://mission-shiritori.vercel.app">デモを触る</a>
       <a href="https://github.com/shin7303/mission-shiritori">コードを見る</a>
@@ -167,26 +189,37 @@ footer a { color: var(--accent); }
   </div>
 </article>
 
-<h2 id="how">開発の進め方</h2>
+<h2 id="how">AIでの作り方</h2>
 <div class="how">
   <p>
-    <b>仕様書を先に書きます。</b>
-    実装前に要件・画面・APIを文書化し、それを唯一の基準にします。
-    3本ともリポジトリに仕様書が入っていて、実装が仕様からずれていないかを常に照合できる状態にしています。
+    Vibe Coding は「AIに丸投げして出てきたものを使う」ことではないと考えています。
+    <b>AIに速く書かせるほど、受け入れ基準を厳しくしないと破綻します。</b>
+    3本を作る中で固まった、私のやり方は次の4つです。
   </p>
   <p>
-    <b>AIコーディングを主戦力として使っています。</b>
-    Claude Code / Codex に実装させ、私は仕様の決定・分解・レビュー・受け入れ判断を担当します。
-    AIの出力をそのまま信じないために、型検査・Lint・単体／結合／E2Eテスト・本番ビルドをCIで全部通すことを完了条件にしています。
+    <b>1. 仕様書を先に書き、それをAIへの唯一の入力にする。</b>
+    実装前に要件・画面・APIを文書化し、リポジトリに置きます（<code>SPEC.md</code> / <code>docs/specification.md</code>）。
+    AIが迷走する原因はほぼ入力の曖昧さなので、ここに一番時間をかけます。
   </p>
   <p>
-    <b>ロジックをUIから切り離します。</b>
-    判定・スコア・正規化といった中核ロジックはReactの外に純粋関数として置き、
-    フィクスチャで再現テストできるようにしています。AI生成コードの品質を担保する一番効く仕掛けだと考えています。
+    <b>2. Codex と Claude Code を使い分ける。</b>
+    仕様が固まった機能をまとめて書かせる工程はCodex、
+    調査しながら既存コードに手を入れる工程やレビュー・修正のループはClaude Codeが速い、という感触で振り分けています。
   </p>
   <p>
-    <b>作りすぎません。</b>
-    実測で必要になるまでミドルウェアやサービスを増やさず、まず動くものを公開して運用に載せる方針です。
+    <b>3. 「CIが全部緑」を完了条件にする。</b>
+    AIの出力は自動採用しません。TypeScript strict・ESLint・Vitest（単体／結合）・Playwright（E2E）・本番ビルドを
+    GitHub Actionsで全部通すまで完了扱いにしない、というルールで運用しています。
+    janken-judge-ai では失敗と修正の履歴をそのまま <code>docs/ai-development-log.md</code> に公開しています。
+  </p>
+  <p>
+    <b>4. 中核ロジックをUIの外に出して、AIに検証可能な形で書かせる。</b>
+    勝敗判定・スコア計算・日本語正規化といった部分は、Reactから切り離した純粋関数にしています。
+    こうするとフィクスチャで再現テストが書けるので、AI生成コードが正しいかを人間の目視ではなく機械で判定できます。
+    これがVibe Codingの品質を担保する、一番効く仕掛けだと思っています。
+  </p>
+  <p>
+    結果として、AIを使わない場合よりはるかに短い期間で、テストとドキュメントが揃った状態の3本を公開まで持っていけました。
   </p>
 </div>
 </main>
