@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Irodori-TTS v5のデコーダーを替えて、『吾輩は猫である』の同じ朗読を聴き比べます。">
+    <title>Irodori-TTS v5のデコーダーを聴き比べる</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+        --border: color-mix(in srgb, CanvasText 18%, Canvas);
+        --panel: color-mix(in srgb, CanvasText 4%, Canvas);
+      }
+      body { margin: 0; }
+      main { max-width: 48rem; margin: auto; padding: 2rem 1rem 3rem; }
+      h1 { font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.3; margin: 0; }
+      h2 { font-size: 1.3rem; margin: 0; }
+      p { margin: .4rem 0 1rem; }
+      nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+      section { margin-top: 2rem; scroll-margin-top: 1rem; }
+      ul { list-style: none; margin: 0; padding: 0; }
+      li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(14rem, 1fr);
+        align-items: center;
+        gap: .5rem 1rem;
+        border-bottom: 1px solid var(--border);
+        padding: .65rem .75rem;
+        background: var(--panel);
+      }
+      li:first-child { border-top: 1px solid var(--border); }
+      audio { width: 100%; min-width: 0; }
+      @media (max-width: 36rem) {
+        li { grid-template-columns: minmax(0, 1fr); }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Irodori-TTS v5のデコーダーを聴き比べる</h1>
+      <p>夏目漱石『吾輩は猫である』の冒頭です。</p>
+      <nav aria-label="試聴ページの案内">
+        <a href="#original">最初の実験</a>
+        <a href="#retraining">追試</a>
+        <a href="https://zenn.dev/shin7303/articles/irodori-vocos-distillation">Zennの記事を読む</a>
+      </nav>
+
+      <section id="original" aria-labelledby="original-heading">
+        <h2 id="original-heading">最初の実験</h2>
+        <p>同じ読み方で、デコーダーだけ変えています。</p>
+        <ul>
+          <li>
+            <span id="original-1">本物のデコーダー</span>
+            <audio controls preload="none" aria-labelledby="original-1" src="0-original.flac">
+              <a href="0-original.flac">音源を開く</a>
+            </audio>
+          </li>
+          <li>
+            <span id="original-2">① すべてVocos型（約70倍速）</span>
+            <audio controls preload="none" aria-labelledby="original-2" src="1-vocos.flac">
+              <a href="1-vocos.flac">音源を開く</a>
+            </audio>
+          </li>
+          <li>
+            <span id="original-3">② 改良したVocos型（約10倍速）</span>
+            <audio controls preload="none" aria-labelledby="original-3" src="2-vocos2.flac">
+              <a href="2-vocos2.flac">音源を開く</a>
+            </audio>
+          </li>
+          <li>
+            <span id="original-4">③ 後半だけVocos型（約6倍速）</span>
+            <audio controls preload="none" aria-labelledby="original-4" src="3-headswap.flac">
+              <a href="3-headswap.flac">音源を開く</a>
+            </audio>
+          </li>
+          <li>
+            <span id="original-5">④ 細い本物（約2倍速）</span>
+            <audio controls preload="none" aria-labelledby="original-5" src="4-slim.flac">
+              <a href="4-slim.flac">音源を開く</a>
+            </audio>
+          </li>
+        </ul>
+      </section>
+
+      <section id="retraining" aria-labelledby="retraining-heading">
+        <h2 id="retraining-heading">追試</h2>
+        <p>ずんだもんの声で①と②の従来版・追試版を比べます。参照音声は「VOICEVOX:ずんだもん（ノーマル）」です。</p>
+        <ul>
+          <li>
+            <span id="retraining-1">本物のデコーダー</span>
+            <audio controls preload="none" aria-labelledby="retraining-1" src="zundamon/0-original.flac">
+              <a href="zundamon/0-original.flac">音源を開く</a>
+            </audio>
+          </li>
+          <li>
+            <span id="retraining-2">① 約70倍速</span>
+            <audio controls preload="none" aria-labelledby="retraining-2" src="zundamon/1-vocos.flac">
+              <a href="zundamon/1-vocos.flac">音源を開く</a>
+            </audio>
+          </li>
+          <li>
+            <span id="retraining-3">① 約70倍速・追試版</span>
+            <audio controls preload="none" aria-labelledby="retraining-3" src="zundamon/1-vocos-retrained.flac">
+              <a href="zundamon/1-vocos-retrained.flac">音源を開く</a>
+            </audio>
+          </li>
+          <li>
+            <span id="retraining-4">② 約10倍速</span>
+            <audio controls preload="none" aria-labelledby="retraining-4" src="zundamon/2-vocos2.flac">
+              <a href="zundamon/2-vocos2.flac">音源を開く</a>
+            </audio>
+          </li>
+          <li>
+            <span id="retraining-5">② 約10倍速・追試版</span>
+            <audio controls preload="none" aria-labelledby="retraining-5" src="zundamon/2-vocos2-retrained.flac">
+              <a href="zundamon/2-vocos2-retrained.flac">音源を開く</a>
+            </audio>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <script>
+      const players = document.querySelectorAll('audio');
+      for (const player of players) {
+        player.addEventListener('play', () => {
+          for (const other of players) {
+            if (other !== player) other.pause();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
